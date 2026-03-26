@@ -1,0 +1,8 @@
+OrderId,ProductId,Quantity,Price,Region,Total_price
+101,laptop,2,1200,east,2400
+102,mouse,5,25,west,125
+103,keyboard,3,75,east,225
+104,moniter,1,300,north,300
+105,laptop,1,1200,west,1200
+106,mouse,10,20,south,200
+107,keyboard,2,80,east,160

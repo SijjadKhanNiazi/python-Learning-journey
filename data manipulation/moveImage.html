@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Animated Image Path</title>
+  <style>
+    .container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #13121b;
+    }
+
+    .moving-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100px;
+    }
+
+    .container:hover .moving-image {
+      animation: moveImage 5s forwards;
+    }
+
+    @keyframes moveImage {
+      0% {
+        top: 0;
+        left: 0;
+      }
+      50% {
+        top: calc(100% - 100px);
+        left: 0;
+      }
+      100% {
+        top: calc(100% - 100px);
+        left: calc(100% - 100px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <img src="virat.jpg" class="moving-image" alt="Moving Image">
+</div>
+
+</body>
+</html>

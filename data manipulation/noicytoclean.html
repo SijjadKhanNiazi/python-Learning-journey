@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Cleaning in JavaScript</title>
+</head>
+<body>
+  <h2>Data Cleaning </h2>
+  <pre id="output"></pre>
+
+  <script>
+    const messyData = [
+      { name: "  Alice! ", date: "01/02/2023", note: "Hello!!", city: " New York " },
+      { name: "bob", date: "2023-03-15", note: "Wow, great.", city: "los angeles" },
+      { name: "ALICE", date: "01/02/2023", note: "HELLO!!", city: "new york" }, // Duplicate
+      { name: "", date: "", note: null, city: null }, // Missing
+      { name: "   Charlie ", date: "12-12-2022", note: "Hi there!!!", city: "   boston " }
+    ];
+
+    function cleanText(text) {
+      return text
+        .toLowerCase()
+        .replace(/[^\w\s]/gi, '')  
+        .trim();
+    }
+
+    function fixDateFormat(dateStr) {
+      const parsedDate = new Date(dateStr);
+      return isNaN(parsedDate) ? null : parsedDate.toISOString().split('T')[0]; // Only yyyy-mm-dd
+    }
+
+    function cleanData(data) {
+      // Step 1: Remove missing entries
+      const noMissing = data.filter(item =>
+        item.name && item.date && item.note && item.city
+      );
+
+      // Step 2: Clean & normalize
+      const normalized = noMissing.map(item => ({
+        name: cleanText(item.name),
+        date: fixDateFormat(item.date),
+        note: cleanText(item.note),
+        city: cleanText(item.city)
+      }));
+
+      // Step 3: Remove duplicates
+      const unique = Array.from(
+        new Map(
+          normalized.map(obj => [JSON.stringify(obj), obj])
+        ).values()
+      );
+
+      return unique;
+    }
+
+    const cleaned = cleanData(messyData);
+
+    document.getElementById("output").textContent =
+      "Cleaned Data:\n" + JSON.stringify(cleaned, null, 2);
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+num1=int(input("select a number"))
+num2=int(input("select a 2nd number"))
+color = input("whats your favourite color")
+name =input("whats your name")
+print(f"sum is = {num1+num2} \ndiference is = {num1-num2}\nproduct is = {num1*num2}\ndivisor is ={num1/num2}\n\n welcome here your name is {name} and your favourite color is {color}")

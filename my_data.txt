@@ -1,0 +1,4 @@
+apple, 1.00 
+banana, 0.50 
+Orange, 1.20 
+Grapes, 2.50 

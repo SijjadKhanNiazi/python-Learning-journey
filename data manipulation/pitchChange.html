@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Play Sound & Change Pitch After 2 Seconds</h2>
+  <button onclick="playSound()">Play</button>
+
+  <script>
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    let buffer;
+
+    // Load audio
+    fetch('pagal.mp3')
+      .then(res => res.arrayBuffer())
+      .then(data => audioContext.decodeAudioData(data))
+      .then(decoded => buffer = decoded);
+
+    function playSound() {
+      const source = audioContext.createBufferSource();
+      source.buffer = buffer;
+      source.playbackRate.value = 1; // normal pitch
+      source.connect(audioContext.destination);
+      source.start();
+
+      // After 2 seconds, increase pitch
+      setTimeout(() => {
+        source.playbackRate.value = 2; // higher pitch
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

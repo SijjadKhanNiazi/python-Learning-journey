@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Balance Unbalanced Data</title>
+</head>
+<body>
+  <h2>Unbalanced Data</h2>
+  <pre id="unbalanced"></pre>
+
+  <h2>Balanced Data</h2>
+  <pre id="balanced"></pre>
+
+  <script>
+    // Step 1: Create random unbalanced data
+    const categories = ["A", "B"];
+    let unbalancedData = [];
+    for (let i = 0; i < 10; i++) {
+      // Randomly push more of one category (biased)
+      unbalancedData.push(Math.random() < 0.7 ? "A" : "B");
+    }
+
+    // Step 2: Count how many of each
+    let countA = unbalancedData.filter(i => i === "A").length;
+    let countB = unbalancedData.filter(i => i === "B").length;
+
+    // Step 3: Balance the data by adding more of the minority
+    let balancedData = [...unbalancedData];
+    if (countA > countB) {
+      while (balancedData.filter(i => i === "B").length < countA) {
+        balancedData.push("B");
+      }
+    } else if (countB > countA) {
+      while (balancedData.filter(i => i === "A").length < countB) {
+        balancedData.push("A");
+      }
+    }
+
+    // Step 4: Display results
+    document.getElementById("unbalanced").textContent = JSON.stringify(unbalancedData);
+    document.getElementById("balanced").textContent = JSON.stringify(balancedData);
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+x= 2
+y= 4
+print(f"addition = {x+y}")
+print(f"divide = {x/y}")
+print(f"floor divide = {x//y}")
+print(f"subtract = {x-y}")
+print(f"multiply = {x*y}")
+print(f"modulus = {x%y}")
+print(f"power = {x**y}")
